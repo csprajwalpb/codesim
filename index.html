@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CodeSim - Modern Coding Simulation Platform. Practice JavaScript and coding challenges in real-time with an interactive dark-theme browser playground.">
+    <title>CodeSim | Practice Coding in Real-Time</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Stars/Glow Decorative Background Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-terminal"></i></span>
+                Code<span class="text-accent">Sim</span>
+            </a>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#playground" class="nav-link"><i class="fa-solid fa-code"></i> Playground</a>
+                <a href="#challenges" class="nav-link"><i class="fa-solid fa-square-poll-vertical"></i> Challenges</a>
+                <a href="#leaderboard" class="nav-link"><i class="fa-solid fa-trophy"></i> Leaderboard</a>
+                <button id="profile-nav-btn" class="nav-link profile-btn"><i class="fa-solid fa-user-astronaut"></i> Profile</button>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="badge-accent animate-fade-in"><i class="fa-solid fa-fire-flame-curved"></i> Level Up Your Coding Skills</span>
+            <h1 class="hero-title animate-title">
+                Practice Coding in <span class="text-gradient">Real-Time</span>
+            </h1>
+            <p class="hero-subtitle animate-subtitle">
+                Supercharge your development journey. Code, run test cases, and conquer challenges within a custom, high-fidelity dark-themed terminal right in your browser.
+            </p>
+            <div class="hero-actions animate-buttons">
+                <a href="#playground" class="btn btn-primary btn-glow">
+                    <span class="btn-text">Start Coding</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#challenges" class="btn btn-secondary">
+                    <span>View Challenges</span>
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="mock-terminal">
+                <div class="mock-terminal-header">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                    <span class="mock-terminal-title">interactive_shell.js</span>
+                </div>
+                <div class="mock-terminal-body">
+                    <p class="term-line"><span class="term-prompt">$</span> npm init codesim-platform</p>
+                    <p class="term-line term-success"><i class="fa-solid fa-circle-check"></i> CodeSim engine loaded successfully.</p>
+                    <p class="term-line"><span class="term-prompt">$</span> node run-welcome.js</p>
+                    <p class="term-line term-output"><span class="term-purple">const</span> platform = <span class="term-blue">new</span> <span class="term-yellow">CodeSim</span>({ devMode: <span class="term-orange">true</span> });</p>
+                    <p class="term-line term-output">platform.<span class="term-yellow">greetUser</span>(<span class="term-green">"Welcome, Future Full Stack Dev! 👋"</span>);</p>
+                    <p class="term-line term-success"><span class="term-comment">// Out: "Unlocking awesome coding powers... Loaded!"</span></p>
+                    <div class="cursor"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLAYGROUND SECTION -->
+    <section class="playground-section" id="playground">
+        <div class="section-header text-center">
+            <h2 class="section-title">Coding <span class="text-gradient">Playground</span></h2>
+            <p class="section-desc">Select a challenge below or start writing Javascript sandbox scripts directly in the simulator.</p>
+        </div>
+
+        <div class="playground-container">
+            <!-- Left Side: Problem Card -->
+            <div class="problem-card">
+                <div class="card-glass-header">
+                    <span class="card-icon"><i class="fa-solid fa-circle-info"></i></span>
+                    <span class="card-title-text">Problem Statement</span>
+                    <span class="badge badge-easy" id="problem-difficulty">Easy</span>
+                </div>
+                <div class="problem-card-body">
+                    <h3 class="problem-title" id="problem-title">Sandbox Mode</h3>
+                    <p class="problem-description" id="problem-description">
+                        Welcome to the CodeSim Sandbox! Here you can write freeform JavaScript code and observe outputs in the simulated console.
+                        Select a specific challenge from the "Challenges" section below to load curated test cases and test your algorithms!
+                    </p>
+                    
+                    <div class="problem-details-group" id="problem-details-group" style="display: none;">
+                        <div class="problem-detail-item">
+                            <h4>Constraints:</h4>
+                            <ul class="problem-constraints" id="problem-constraints">
+                                <!-- Dynamic Constraints -->
+                            </ul>
+                        </div>
+
+                        <div class="problem-detail-item">
+                            <h4>Examples:</h4>
+                            <div class="example-box" id="problem-example">
+                                <!-- Dynamic Examples -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Editor & Console -->
+            <div class="editor-container">
+                <!-- Editor Top Header -->
+                <div class="editor-header">
+                    <div class="editor-tabs">
+                        <div class="editor-tab active">
+                            <span class="tab-icon text-accent"><i class="fa-brands fa-js"></i></span>
+                            <span class="tab-name">solution.js</span>
+                        </div>
+                    </div>
+                    <div class="editor-options">
+                        <div class="lang-selector">
+                            <label for="language-select"><i class="fa-solid fa-globe"></i></label>
+                            <select id="language-select" class="dropdown-select">
+                                <option value="javascript">JavaScript</option>
+                                <option value="html" disabled>HTML (Coming Soon)</option>
+                                <option value="css" disabled>CSS (Coming Soon)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Editor Box -->
+                <div class="editor-body">
+                    <div class="editor-gutter" id="editor-gutter">
+                        <!-- Populated by JS -->
+                        <div>1</div>
+                        <div>2</div>
+                        <div>3</div>
+                        <div>4</div>
+                        <div>5</div>
+                        <div>6</div>
+                        <div>7</div>
+                        <div>8</div>
+                        <div>9</div>
+                        <div>10</div>
+                    </div>
+                    <div class="editor-textarea-wrapper">
+                        <textarea id="code-editor" spellcheck="false">// Welcome to CodeSim Sandbox!
+// Type JavaScript code here and hit "Run Code"
+
+function helloCodeSim() {
+    console.log("Hello, developer!");
+    return "Ready to solve challenges!";
+}
+
+helloCodeSim();</textarea>
+                    </div>
+                </div>
+
+                <!-- Editor Controls -->
+                <div class="editor-controls">
+                    <button class="btn btn-secondary btn-sm" id="btn-reset">
+                        <i class="fa-solid fa-arrow-rotate-left"></i> Reset Template
+                    </button>
+                    <div class="control-right">
+                        <button class="btn btn-primary btn-sm btn-glow" id="btn-run">
+                            <i class="fa-solid fa-play"></i> Run Code
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Terminal Console -->
+                <div class="console-card">
+                    <div class="console-header">
+                        <span class="console-status"><span class="status-dot"></span> Simulated Terminal</span>
+                        <button class="btn-clear-console" id="btn-clear-console" title="Clear Console">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                    <div class="console-body" id="console-output">
+                        <span class="console-placeholder">Console output will be displayed here...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHALLENGES SECTION -->
+    <section class="challenges-section" id="challenges">
+        <div class="section-header text-center">
+            <h2 class="section-title">Coding <span class="text-gradient">Challenges</span></h2>
+            <p class="section-desc">Test your algorithmic reasoning. Select a challenge to load it into the playground simulator.</p>
+        </div>
+
+        <div class="challenges-grid">
+            <!-- Card 1 -->
+            <div class="challenge-card" data-challenge-id="reverse-string">
+                <div class="challenge-card-header">
+                    <span class="challenge-badge badge-easy">Easy</span>
+                    <span class="challenge-category"><i class="fa-solid fa-font"></i> Strings</span>
+                </div>
+                <h3 class="challenge-title">Reverse String</h3>
+                <p class="challenge-description">
+                    Write a function that reverses the string passed into it. Return the reversed string in all lowercase.
+                </p>
+                <div class="challenge-meta">
+                    <span class="meta-item"><i class="fa-solid fa-award"></i> 100 Points</span>
+                    <span class="meta-item"><i class="fa-solid fa-bolt"></i> 10 min limit</span>
+                </div>
+                <button class="btn btn-primary btn-full btn-solve" data-challenge-id="reverse-string">
+                    <span>Solve Challenge</span> <i class="fa-solid fa-code"></i>
+                </button>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="challenge-card" data-challenge-id="palindrome-checker">
+                <div class="challenge-card-header">
+                    <span class="challenge-badge badge-medium">Medium</span>
+                    <span class="challenge-category"><i class="fa-solid fa-shuffle"></i> Logic</span>
+                </div>
+                <h3 class="challenge-title">Palindrome Checker</h3>
+                <p class="challenge-description">
+                    Check if a given string is a palindrome. Ignore non-alphanumeric characters and casing adjustments.
+                </p>
+                <div class="challenge-meta">
+                    <span class="meta-item"><i class="fa-solid fa-award"></i> 200 Points</span>
+                    <span class="meta-item"><i class="fa-solid fa-bolt"></i> 15 min limit</span>
+                </div>
+                <button class="btn btn-primary btn-full btn-solve" data-challenge-id="palindrome-checker">
+                    <span>Solve Challenge</span> <i class="fa-solid fa-code"></i>
+                </button>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="challenge-card" data-challenge-id="sum-numbers">
+                <div class="challenge-card-header">
+                    <span class="challenge-badge badge-easy">Easy</span>
+                    <span class="challenge-category"><i class="fa-solid fa-calculator"></i> Numbers</span>
+                </div>
+                <h3 class="challenge-title">Sum of Array</h3>
+                <p class="challenge-description">
+                    Write a function that takes an array of numbers and returns the sum. Handle empty arrays gracefully by returning 0.
+                </p>
+                <div class="challenge-meta">
+                    <span class="meta-item"><i class="fa-solid fa-award"></i> 100 Points</span>
+                    <span class="meta-item"><i class="fa-solid fa-bolt"></i> 8 min limit</span>
+                </div>
+                <button class="btn btn-primary btn-full btn-solve" data-challenge-id="sum-numbers">
+                    <span>Solve Challenge</span> <i class="fa-solid fa-code"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEADERBOARD SECTION -->
+    <section class="leaderboard-section" id="leaderboard">
+        <div class="section-header text-center">
+            <h2 class="section-title">Top <span class="text-gradient">Coders</span></h2>
+            <p class="section-desc">See who is currently dominating the board. Solve challenges to climb higher!</p>
+        </div>
+
+        <div class="leaderboard-container">
+            <div class="table-responsive">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Coder</th>
+                            <th>Solved</th>
+                            <th>Points</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="rank-top rank-1">
+                            <td>
+                                <div class="rank-badge">
+                                    <span class="crown-icon"><i class="fa-solid fa-crown"></i></span> 1
+                                </div>
+                            </td>
+                            <td>
+                                <div class="coder-info">
+                                    <div class="coder-avatar">AN</div>
+                                    <div>
+                                        <div class="coder-name">Alex Nyugen</div>
+                                        <div class="coder-title">Fullstack Ninja</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="stat-highlight">18 / 20</span></td>
+                            <td><span class="points-badge">1,850 pts</span></td>
+                            <td><span class="status-online"><span class="pulse-dot"></span> Online</span></td>
+                        </tr>
+                        <tr class="rank-top rank-2">
+                            <td>
+                                <div class="rank-badge">2</div>
+                            </td>
+                            <td>
+                                <div class="coder-info">
+                                    <div class="coder-avatar coder-pink">SL</div>
+                                    <div>
+                                        <div class="coder-name">Sarah Lovelace</div>
+                                        <div class="coder-title">JS Enthusiast</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="stat-highlight">15 / 20</span></td>
+                            <td><span class="points-badge">1,500 pts</span></td>
+                            <td><span class="status-offline">Offline</span></td>
+                        </tr>
+                        <tr class="rank-top rank-3">
+                            <td>
+                                <div class="rank-badge">3</div>
+                            </td>
+                            <td>
+                                <div class="coder-info">
+                                    <div class="coder-avatar coder-green">RD</div>
+                                    <div>
+                                        <div class="coder-name">Rohan Das</div>
+                                        <div class="coder-title">Algorithms wizard</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="stat-highlight">14 / 20</span></td>
+                            <td><span class="points-badge">1,380 pts</span></td>
+                            <td><span class="status-online"><span class="pulse-dot"></span> Online</span></td>
+                        </tr>
+                        <!-- Current User Mock Row -->
+                        <tr class="current-user-row" id="leaderboard-user-row">
+                            <td>
+                                <div class="rank-badge">142</div>
+                            </td>
+                            <td>
+                                <div class="coder-info">
+                                    <div class="coder-avatar coder-accent">YO</div>
+                                    <div>
+                                        <div class="coder-name">You (Guest Developer)</div>
+                                        <div class="coder-title">Intern Aspirant</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="stat-highlight" id="leaderboard-user-solved">0 / 20</span></td>
+                            <td><span class="points-badge score-glow" id="leaderboard-user-points">0 pts</span></td>
+                            <td><span class="status-online"><span class="pulse-dot"></span> Active</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-terminal"></i></span>
+                    Code<span class="text-accent">Sim</span>
+                </a>
+                <p class="footer-desc">
+                    An interactive coding assessment task designed to display modern full-stack web capabilities, responsive interfaces, and seamless browser executions.
+                </p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Platform</h4>
+                <a href="#home">Home</a>
+                <a href="#playground">Playground</a>
+                <a href="#challenges">Challenges</a>
+                <a href="#leaderboard">Leaderboard</a>
+            </div>
+
+            <div class="footer-socials">
+                <h4>Connect With Us</h4>
+                <div class="social-icons">
+                    <a href="https://github.com" target="_blank" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://twitter.com" target="_blank" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CodeSim Platform. All rights reserved. Created for Full-Stack Internship Showcase.</p>
+        </div>
+    </footer>
+
+    <!-- PROFILE MODAL -->
+    <div class="modal" id="profile-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="profile-header-card">
+                <div class="profile-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                <div class="profile-headings">
+                    <h3>Guest Developer</h3>
+                    <p class="coder-title">CodeSim Rookie</p>
+                </div>
+            </div>
+
+            <div class="profile-stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="profile-solved-count">0</span>
+                    <span class="stat-label">Challenges Solved</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="profile-points">0</span>
+                    <span class="stat-label">Total Points</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="profile-rank">#142</span>
+                    <span class="stat-label">Global Rank</span>
+                </div>
+            </div>
+
+            <div class="profile-badges-section">
+                <h4>Badges Earned</h4>
+                <div class="badges-container" id="badges-container">
+                    <div class="badge-item badge-locked" id="badge-first-blood">
+                        <div class="badge-icon"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="badge-details">
+                            <h5>First Blood</h5>
+                            <p>Solve your first coding challenge.</p>
+                        </div>
+                    </div>
+                    <div class="badge-item badge-locked" id="badge-js-adept">
+                        <div class="badge-icon"><i class="fa-brands fa-js"></i></div>
+                        <div class="badge-details">
+                            <h5>JS Adept</h5>
+                            <p>Solve 2 JavaScript challenges.</p>
+                        </div>
+                    </div>
+                    <div class="badge-item badge-locked" id="badge-perfectionist">
+                        <div class="badge-icon"><i class="fa-solid fa-crown"></i></div>
+                        <div class="badge-details">
+                            <h5>Perfectionist</h5>
+                            <p>Solve all available challenges!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Script JS -->
+    <script src="script.js"></script>
+</body>
+</html>
